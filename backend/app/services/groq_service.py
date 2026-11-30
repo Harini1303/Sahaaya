@@ -44,10 +44,11 @@ class GroqService:
             .strip()
         )
 
-        if not api_key:
+        # Treat the .env.example placeholder as unset.
+        if not api_key or api_key == "your_groq_api_key_here":
 
             raise AIConfigurationError(
-                "Groq API key is empty."
+                "Groq API key is not configured."
             )
 
         # Identify selected response language

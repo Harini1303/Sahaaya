@@ -21,6 +21,7 @@ import {
   createReviewDraft,
   createMedication,
   createVaccination,
+  createSubmissionId,
   getFieldLabel,
   toNullableText,
   toNullableNumber,
@@ -404,7 +405,7 @@ function HealthcareReview({
 
   if (!submissionIdRef.current) {
     submissionIdRef.current =
-      crypto.randomUUID();
+      createSubmissionId();
   }
 
   setIsBusy(true);
